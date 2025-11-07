@@ -1,0 +1,45 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#selectors-container {
+  display: flex;
+  gap: 20px; 
+  flex-wrap: wrap; 
+  align-items: flex-start; 
+  margin-bottom: 20px;
+}
+
+.selector-box {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  padding: 5px;
+  margin-bottom: 15px;
+  width: 200px;
+}
+
+.selector-box label {
+  display: block;
+  margin-bottom: 3px;
+}
+
+#Gas_Selector select,
+#Industry_Selector select {
+  width: 200px;
+  padding: 3px;
+}
+
+svg {
+  display: block;
+  margin: 20px auto;
+  border: 1px solid #ccc;
+  background: #f9f9f9;
+}
+

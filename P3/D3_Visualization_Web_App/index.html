@@ -1,21 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="main.css" />
+  <script src="main.js" type="module"></script>
+  <title>Greenhouse Gas Emissions</title>
+</head>
+<body>
+  <h1>Greenhouse Gas Emissions</h1>
 
-    <link rel="stylesheet" href="main.css" />
-    <script src="main.js" type="module"></script>
-    <title>Greenhouse Gas Emissions</title>
-  </head>
-  <body>
-    <h1>Greenhouse Gas Emissions</h1>
+<div id="selectors-container">
+  <!-- Region Selector -->
+  <div id="Regions">
+    <label>Choose Regions:</label>
+    <div id="Regions_Selector" class="selector-box"></div>
+  </div>
 
-    <div id="Regions">
-       <label for="Regions">Choose Regions:</label>
-       <select id="Regions_Selector" name="Regions" multiple>
-       </select>
-    </div>
-    <svg id="gas_plot"></svg>
-  </body>
+  <!-- Gas Type Selector -->
+  <div id="Gas">
+    <label for="gas_select">Choose Gas Type:</label>
+    <div id="Gas_Selector"></div>
+  </div>
+
+  <!-- Industry Selector -->
+  <div id="Industry">
+    <label for="industry_select">Choose Industry:</label>
+    <div id="Industry_Selector"></div>
+  </div>
+</div>
+
+
+  <!-- Chart -->
+  <svg id="gas_plot"></svg>
+</body>
 </html>

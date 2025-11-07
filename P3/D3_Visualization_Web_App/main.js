@@ -1,7 +1,7 @@
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
 
 // ---------------------------
-// 1. Load data
+// 1. Loading data
 // ---------------------------
 async function loadEmissionData() {
   try {
@@ -17,7 +17,7 @@ async function loadEmissionData() {
 const emissionData = await loadEmissionData();
 
 // ---------------------------
-// 2. Build selectors
+// 2. Selectors
 // ---------------------------
 function getUniqueValues(data, key) {
   return Array.from(new Set(data.map(d => d[key])));
@@ -68,7 +68,7 @@ function getSelectedIndustry() {
 }
 
 // ---------------------------
-// 3. Prepare SVG
+// 3. SVG
 // ---------------------------
 const svg = d3.select("#gas_plot")
   .attr("width", 928)
@@ -106,7 +106,7 @@ function updateVisualization() {
   // Deduplicate by country + date
   // This was from before when I was only filtering by region (graph would look weird with only vertical lines and  
   // I think it may have displayed incorrect info too without filtering by gas/industry)
-  // now that we filter gas and industry it shouldn't be needed, but it still works so I'm leaving it
+  // now that we filter gas and industry it shouldn't be needed, but it still works I think so I'm leaving it for now
   const filteredUnique = Array.from(
     d3.rollup(
       filtered,
@@ -170,7 +170,7 @@ function updateVisualization() {
 }
 
 // ---------------------------
-// 5. Hook up interactivity
+// 5. Interactivity
 // ---------------------------
 countryContainer.selectAll('input').on('change', updateVisualization);
 d3.select('#gas_select').on('change', updateVisualization);
@@ -181,5 +181,6 @@ countryContainer.select("input").property("checked", true);
 updateVisualization();
 
 // Major things I think still needs to be done: 
+//  Decide whether to keep the gas type/industry selectors or force them into one fixed choice
 //  Legend for the plot (easier to tell which region is which color)
 //  Better styling in general
